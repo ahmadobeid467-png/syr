@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'state/app_state.dart';
 import 'theme/syrian_backdrop.dart';
+import 'theme/syrian_theme.dart';
 import 'ui/calendar_page.dart';
 import 'ui/cities_page.dart';
 import 'ui/home_page.dart';
@@ -12,6 +14,11 @@ import 'ui/times_page.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await SystemChrome.setEnabledSystemUIMode(SystemUiMode.immersiveSticky);
+  SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
+    statusBarColor: Colors.transparent,
+    systemNavigationBarColor: Colors.transparent,
+  ));
   final prefs = await SharedPreferences.getInstance();
   runApp(SyrianApp(prefs: prefs));
 }
@@ -50,19 +57,43 @@ class Root extends StatefulWidget {
 
 class _RootState extends State<Root> {
   int _i = 0;
-  static const _pages = [HomePage(), CalendarPage(), TimesPage(), CitiesPage(), SettingsPage()];
+
   @override
-  Widget build(BuildContext context) => Scaffold(
-        body: Stack(children: [const Positioned.fill(child: SyrianBackdrop(showSkyline: false)), IndexedStack(index: _i, children: _pages)]),
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _i, onTap: (v) => setState(() => _i = v),
-          items: const [
-            BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'الرئيسية'),
-            BottomNavigationBarItem(icon: Icon(Icons.calendar_month_rounded), label: 'التقويم'),
-            BottomNavigationBarItem(icon: Icon(Icons.access_time_rounded), label: 'المواقيت'),
-            BottomNavigationBarItem(icon: Icon(Icons.location_city_rounded), label: 'المدن'),
-            BottomNavigationBarItem(icon: Icon(Icons.settings_rounded), label: 'الإعدادات'),
-          ],
-        ),
-      );
+  Widget build(BuildContext context) {
+    final pages = <Widget>[
+      HomePage(onTab: (i) => setState(() => _i = i)),
+      const CalendarPage(),
+      const TimesPage(),
+      const CitiesPage(),
+      const SettingsPage(),
+    ];
+    return Scaffold(
+      backgroundColor: Colors.transparent,
+      body: Stack(children: [
+        const Positioned.fill(child: SyrianBackdrop(showSkyline: false)),
+        IndexedStack(index: _i, children: pages),
+      ]),
+      bottomNavigationBar: _i == 0
+          ? null
+          : BottomNavigationBar(
+              currentIndex: _i,
+              onTap: (v) => setState(() => _i = v),
+              type: BottomNavigationBarType.fixed,
+              backgroundColor: SC.deep,
+              selectedItemColor: SC.goldL,
+              unselectedItemColor: SC.goldP.withAlpha(180),
+              selectedLabelStyle: const TextStyle(
+                fontFamily: kArabicFont, fontSize: 11, fontWeight: FontWeight.w700),
+              unselectedLabelStyle: const TextStyle(
+                fontFamily: kArabicFont, fontSize: 11),
+              items: const [
+                BottomNavigationBarItem(icon: Icon(Icons.home_rounded), label: 'الرئيسية'),
+                BottomNavigationBarItem(icon: Icon(Icons.calendar_month_rounded), label: 'التقويم'),
+                BottomNavigationBarItem(icon: Icon(Icons.mosque_rounded), label: 'مواقيت الصلاة'),
+                BottomNavigationBarItem(icon: Icon(Icons.location_on_rounded), label: 'جدول المدن'),
+                BottomNavigationBarItem(icon: Icon(Icons.settings_rounded), label: 'الإعدادات'),
+              ],
+            ),
+    );
+  }
 }
