@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../data/cities.dart';
 import '../state/app_state.dart';
 import '../theme/syrian_theme.dart';
+import '../theme/syrian_backdrop.dart';
 
 class CitiesPage extends StatefulWidget {
   const CitiesPage({super.key});
@@ -18,8 +19,8 @@ class _CitiesPageState extends State<CitiesPage> {
     final s = context.watch<AppState>();
     final scheme = Theme.of(context).colorScheme;
     final list = cities.where((c) => _q.isEmpty || c.name.contains(_q) || c.gov.contains(_q)).toList();
-    return Scaffold(body: Column(children: [
-      const SyrianHeader(title: 'جدول المدن', subtitle: 'مواقيت الصلاة'),
+    return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
+      const SyrianHeroHeader(title: 'جدول المدن', subtitle: 'مواقيت الصلاة'),
       Padding(padding: const EdgeInsets.all(12), child: TextField(
         onChanged: (v) => setState(() => _q = v),
         style: TextStyle(fontFamily: kArabicFont, color: scheme.onSurface),

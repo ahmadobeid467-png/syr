@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../core/qibla.dart';
 import '../state/app_state.dart';
 import '../theme/syrian_theme.dart';
+import '../theme/syrian_backdrop.dart';
 
 class TimesPage extends StatelessWidget {
   const TimesPage({super.key});
@@ -13,8 +14,8 @@ class TimesPage extends StatelessWidget {
     final p = s.todayTimes;
     final scheme = Theme.of(context).colorScheme;
     final q = Qibla.bearing(s.city.lat, s.city.lon);
-    return Scaffold(body: Column(children: [
-      SyrianHeader(title: 'مواقيت الصلاة', subtitle: s.city.name),
+    return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
+      SyrianHeroHeader(title: 'مواقيت الصلاة', subtitle: s.city.name),
       Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
         SyrianCard(child: Row(children: [
           Expanded(child: _box(context, 'الفجر', s.fmt(p.fajr))),

@@ -3,6 +3,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'state/app_state.dart';
+import 'theme/syrian_backdrop.dart';
 import 'ui/calendar_page.dart';
 import 'ui/cities_page.dart';
 import 'ui/home_page.dart';
@@ -52,7 +53,7 @@ class _RootState extends State<Root> {
   static const _pages = [HomePage(), CalendarPage(), TimesPage(), CitiesPage(), SettingsPage()];
   @override
   Widget build(BuildContext context) => Scaffold(
-        body: IndexedStack(index: _i, children: _pages),
+        body: Stack(children: [const Positioned.fill(child: SyrianBackdrop(showSkyline: false)), IndexedStack(index: _i, children: _pages)]),
         bottomNavigationBar: BottomNavigationBar(
           currentIndex: _i, onTap: (v) => setState(() => _i = v),
           items: const [

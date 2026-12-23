@@ -4,6 +4,7 @@ import '../core/prayer_calculator.dart';
 import '../data/cities.dart';
 import '../state/app_state.dart';
 import '../theme/syrian_theme.dart';
+import '../theme/syrian_backdrop.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -12,8 +13,8 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final s = context.watch<AppState>();
     final scheme = Theme.of(context).colorScheme;
-    return Scaffold(body: Column(children: [
-      const SyrianHeader(title: 'الإعدادات', subtitle: 'المدينة والثيم والحساب'),
+    return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
+      const SyrianHeroHeader(title: 'الإعدادات', subtitle: 'المدينة والثيم والحساب'),
       Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
         SyrianCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _title(context, 'الثيم'),
@@ -72,7 +73,7 @@ class SettingsPage extends StatelessWidget {
         SyrianCard(child: Column(children: [
           _title(context, 'عن التطبيق'),
           const SizedBox(height: 6),
-          Text('روزنامة السورية — تقويم العيد 2026–2027', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 13, fontWeight: FontWeight.w600, color: scheme.onSurface)),
+          Text('روزنامة الشام — تقويم العيد 2026–2027', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 13, fontWeight: FontWeight.w600, color: scheme.onSurface)),
           const SizedBox(height: 4),
           Text('مواقيت الصلاة محسوبة محلياً لمدن سوريا.', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 11, color: scheme.onSurfaceVariant)),
         ])),

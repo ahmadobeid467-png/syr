@@ -4,6 +4,7 @@ import '../core/hijri.dart';
 import '../data/occasions.dart';
 import '../state/app_state.dart';
 import '../theme/syrian_theme.dart';
+import '../theme/syrian_backdrop.dart';
 
 class CalendarPage extends StatefulWidget {
   const CalendarPage({super.key});
@@ -47,8 +48,8 @@ class _CalendarPageState extends State<CalendarPage> {
       ));
     }
     const wk = ['اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت','أحد'];
-    return Scaffold(body: Column(children: [
-      SyrianHeader(
+    return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
+      SyrianHeroHeader(
         title: 'التقويم',
         subtitle: '${_m(_c.month)} ${s.ar('${_c.year}')}',
         leading: IconButton(icon: const Icon(Icons.chevron_right_rounded), onPressed: () => _move(-1)),

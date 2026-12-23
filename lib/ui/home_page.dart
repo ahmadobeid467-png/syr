@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/hijri.dart';
 import '../state/app_state.dart';
 import '../theme/syrian_theme.dart';
+import '../theme/syrian_backdrop.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -18,9 +19,9 @@ class HomePage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
 
-    return Scaffold(
+    return Scaffold(backgroundColor: Colors.transparent, 
       body: Column(children: [
-        const SyrianHeader(title: 'روزنامة السورية', subtitle: 'تقويم العيد'),
+        const SyrianHeroHeader(title: 'روزنامة الشام', subtitle: 'تقويم العيد'),
         Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
           SyrianCard(child: Column(children: [
             Row(children: [
