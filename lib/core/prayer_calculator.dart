@@ -75,12 +75,12 @@ class PrayerCalculator {
     final dh = _at(mid, date);
     final as = _at(mid + asr, date);
     final mg = _at(mid + rise, date);
-    final is = p.ishaMin != null ? mg.add(Duration(minutes: p.ishaMin!)) : _at(mid + isha, date);
+    final ishaT = p.ishaMin != null ? mg.add(Duration(minutes: p.ishaMin!)) : _at(mid + isha, date);
     final night = sr.add(const Duration(days: 1)).difference(mg);
     final t = Duration(minutes: tune);
     return PrayerTimes(
       fajr: f.add(t), sunrise: sr.add(t), dhuhr: dh.add(t),
-      asr: as.add(t), maghrib: mg.add(t), isha: is.add(t),
+      asr: as.add(t), maghrib: mg.add(t), isha: ishaT.add(t),
       midnight: mg.add(Duration(minutes: (night.inMinutes * 0.5).round())),
       lastThird: mg.add(Duration(minutes: (night.inMinutes * 2 / 3).round())),
     );
