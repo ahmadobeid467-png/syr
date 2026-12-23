@@ -1,3 +1,4 @@
+import 'poster_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/qibla.dart';
@@ -15,7 +16,7 @@ class TimesPage extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final q = Qibla.bearing(s.city.lat, s.city.lon);
     return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
-      SyrianHeroHeader(title: 'مواقيت الصلاة', subtitle: s.city.name),
+      PosterHeader(title: 'مواقيت الصلاة', subtitle: s.city.name),
       Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
         SyrianCard(child: Row(children: [
           Expanded(child: _box(context, 'الفجر', s.fmt(p.fajr))),

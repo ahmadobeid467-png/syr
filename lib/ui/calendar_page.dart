@@ -1,3 +1,4 @@
+import 'poster_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/hijri.dart';
@@ -49,7 +50,7 @@ class _CalendarPageState extends State<CalendarPage> {
     }
     const wk = ['اثنين','ثلاثاء','أربعاء','خميس','جمعة','سبت','أحد'];
     return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
-      SyrianHeroHeader(
+      PosterHeader(
         title: 'التقويم',
         subtitle: '${_m(_c.month)} ${s.ar('${_c.year}')}',
         leading: IconButton(icon: const Icon(Icons.chevron_right_rounded), onPressed: () => _move(-1)),

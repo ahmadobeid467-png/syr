@@ -1,3 +1,4 @@
+import 'poster_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../data/cities.dart';
@@ -20,7 +21,7 @@ class _CitiesPageState extends State<CitiesPage> {
     final scheme = Theme.of(context).colorScheme;
     final list = cities.where((c) => _q.isEmpty || c.name.contains(_q) || c.gov.contains(_q)).toList();
     return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
-      const SyrianHeroHeader(title: 'جدول المدن', subtitle: 'مواقيت الصلاة'),
+      const PosterHeader(title: 'جدول المدن', subtitle: 'مواقيت الصلاة'),
       Padding(padding: const EdgeInsets.all(12), child: TextField(
         onChanged: (v) => setState(() => _q = v),
         style: TextStyle(fontFamily: kArabicFont, color: scheme.onSurface),

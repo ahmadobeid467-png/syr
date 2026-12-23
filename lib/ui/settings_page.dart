@@ -1,3 +1,4 @@
+import 'poster_header.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../core/prayer_calculator.dart';
@@ -14,7 +15,7 @@ class SettingsPage extends StatelessWidget {
     final s = context.watch<AppState>();
     final scheme = Theme.of(context).colorScheme;
     return Scaffold(backgroundColor: Colors.transparent, body: Column(children: [
-      const SyrianHeroHeader(title: 'الإعدادات', subtitle: 'المدينة والثيم والحساب'),
+      const PosterHeader(title: 'الإعدادات', subtitle: 'المدينة والثيم والحساب'),
       Expanded(child: ListView(padding: const EdgeInsets.all(14), children: [
         SyrianCard(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _title(context, 'الثيم'),
@@ -73,7 +74,7 @@ class SettingsPage extends StatelessWidget {
         SyrianCard(child: Column(children: [
           _title(context, 'عن التطبيق'),
           const SizedBox(height: 6),
-          Text('روزنامة الشام — تقويم العيد 2026–2027', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 13, fontWeight: FontWeight.w600, color: scheme.onSurface)),
+          Text('روزنامة الشام — تقويم العبيد 2026–2027', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 13, fontWeight: FontWeight.w600, color: scheme.onSurface)),
           const SizedBox(height: 4),
           Text('مواقيت الصلاة محسوبة محلياً لمدن سوريا.', textAlign: TextAlign.center, style: TextStyle(fontFamily: kArabicFont, fontSize: 11, color: scheme.onSurfaceVariant)),
         ])),
